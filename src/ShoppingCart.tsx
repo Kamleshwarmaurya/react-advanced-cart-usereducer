@@ -11,7 +11,6 @@ const btnDanger =
 
 export default function ShoppingCart() {
   const [state, dispatch] = useReducer(cartReducer, initialCartState);
-  void dispatch; // TODO: use dispatch in the button handlers below
   const itemCount = selectItemCount(state);
   const total = selectTotal(state);
 
@@ -30,9 +29,7 @@ export default function ShoppingCart() {
                 type="button"
                 aria-label={`Add ${product.name} to cart`}
                 className={btnPrimary}
-                onClick={() => {
-                  /* TODO: dispatch the right action */
-                }}
+                onClick={() => dispatch({ type: 'add', product })}
               >
                 Add
               </button>
@@ -44,14 +41,7 @@ export default function ShoppingCart() {
       <section aria-labelledby="cart-heading">
         <div className="mb-3 flex items-center justify-between">
           <h2 id="cart-heading" className="text-lg font-semibold text-slate-900">Your cart</h2>
-          <button
-            type="button"
-            className={btnSecondary}
-            onClick={() => {
-              /* TODO: dispatch the right action */
-            }}
-            disabled={itemCount === 0}
-          >
+          <button type="button" className={btnSecondary} onClick={() => dispatch({ type: 'clear' })} disabled={itemCount === 0}>
             Clear cart
           </button>
         </div>
@@ -73,9 +63,7 @@ export default function ShoppingCart() {
                     type="button"
                     aria-label={`Decrease ${product.name}`}
                     className={btnSecondary}
-                    onClick={() => {
-                      /* TODO: dispatch the right action */
-                    }}
+                    onClick={() => dispatch({ type: 'decrement', productId: product.id })}
                   >
                     −
                   </button>
@@ -86,9 +74,7 @@ export default function ShoppingCart() {
                     type="button"
                     aria-label={`Increase ${product.name}`}
                     className={btnSecondary}
-                    onClick={() => {
-                      /* TODO: dispatch the right action */
-                    }}
+                    onClick={() => dispatch({ type: 'increment', productId: product.id })}
                   >
                     +
                   </button>
@@ -96,9 +82,7 @@ export default function ShoppingCart() {
                     type="button"
                     aria-label={`Remove ${product.name}`}
                     className={btnDanger}
-                    onClick={() => {
-                      /* TODO: dispatch the right action */
-                    }}
+                    onClick={() => dispatch({ type: 'remove', productId: product.id })}
                   >
                     Remove
                   </button>

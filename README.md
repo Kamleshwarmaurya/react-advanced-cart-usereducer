@@ -4,6 +4,8 @@
 
 Practise a typed `useReducer` with a discriminated-union action type, immutable updates and derived state via selectors.
 
+> You are on the **solution** branch. Switch to `main` for the starter.
+
 ## Open in StackBlitz
 
 - Starter: https://stackblitz.com/github/Kamleshwarmaurya/react-advanced-cart-usereducer
